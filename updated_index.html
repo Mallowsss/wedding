@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jev & Jet - Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-grey: #595d5c;
+            --dark-blue: #667686;
+            --medium-blue: #97adc2;
+            --medium-grey: #878787;
+            --light-grey: #d1d1d1;
+            --font-display: "Playfair Display", serif;
+            --font-body: "Inter", sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-grey);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1rem;
+        }
+
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: var(--dark-blue);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        /* Hero Section */
+.hero {
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(102, 118, 134, 0.4) 0%,
+            rgba(151, 173, 194, 0.3) 100%
+        ),
+        url("images/BGG.jpeg") center / cover no-repeat;
+
+    position: relative;
+    color: white;
+    text-align: center;
+}
+        .hero {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Keeps text above sparkles */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 7rem);
+            text-shadow: 3px 6px 12px rgba(89, 93, 92, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            letter-spacing: 0.1em;
+            text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator-box {
+            width: 1.5rem;
+            height: 2.5rem;
+            border: 2px solid rgba(255,255,255,0.8);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            padding-top: 0.5rem;
+        }
+
+        .scroll-indicator-dot {
+            width: 0.25rem;
+            height: 0.75rem;
+            background: rgba(255,255,255,0.8);
+            border-radius: 2px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .sparkle-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.9) 1px,
+        transparent 1px
+    );
+    background-size: 3px 3px;
+    opacity: 0.45;
+    animation: shimmer 6s linear infinite;
+    z-index: 1;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 120px 120px;
+    }
+}
+
+        
+        /* Countdown Section */
+        .countdown {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+            flex-direction: column;
+        }
+
+        .countdown-content {
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        .countdown h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .countdown-subtitle {
+            font-size: 1.125rem;
+            color: var(--medium-grey);
+            margin-bottom: 3rem;
+        }
+
+        .countdown-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .countdown-block {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        .count-label {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark-grey);
+            margin-bottom: 0.75rem;
+            text-transform: capitalize;
+        }
+
+        .digits-container {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .flip-digit {
+            width: 60px;
+            height: 90px;
+            background: #f7f7f7;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            box-shadow: 0 3px 4px rgba(0,0,0,0.2);
+        }
+
+        .rsvp-btn {
+            background: var(--dark-blue);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .rsvp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        /* Calendar Section */
+        .calendar-section {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 50%, #ffffff 100%);
+        }
+
+        .calendar-wrapper {
+            max-width: 42rem;
+            width: 100%;
+        }
+
+        .calendar-wrapper h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border: 1px solid #e5e5e5;
+        }
+
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-header h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .calendar-header p {
+            color: var(--medium-grey);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            padding: 0.5rem;
+            color: var(--dark-blue);
+            font-weight: 500;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+        }
+
+        .calendar-day.normal {
+            background: var(--light-grey);
+            color: var(--dark-grey);
+        }
+
+        .calendar-day.wedding {
+            background: var(--dark-blue);
+            color: white;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        .calendar-day.wedding::before {
+            content: '♥';
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.2;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .calendar-note {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: var(--medium-grey);
+            font-style: italic;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .timeline-wrapper {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .timeline-wrapper h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-subtitle {
+            text-align: center;
+            color: var(--medium-grey);
+            margin-bottom: 3rem;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--medium-blue);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            width: 45%;
+        }
+
+        .timeline-time {
+            display: inline-block;
+            background: var(--light-grey);
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--medium-grey);
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--dark-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        .timeline-icon img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+
+        /* Location Section */
+        .location-section {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .location-wrapper {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .location-wrapper h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .location-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .location-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .location-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            color: white;
+            font-size: 1.125rem;
+        }
+
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .location-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .location-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--dark-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .location-card h3 {
+            font-family: var(--font-display);
+            color: var(--dark-blue);
+            font-size: 1.25rem;
+        }
+
+        .location-card p {
+            color: var(--medium-grey);
+            line-height: 1.6;
+            margin-top: 0.5rem;
+        }
+
+        .map-btn {
+            width: 100%;
+            background: var(--dark-blue);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .map-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        /* Attire Section */
+        .attire-section {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .attire-wrapper {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .attire-wrapper h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .attire-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .attire-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .attire-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .attire-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--dark-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .attire-card h3 {
+            font-family: var(--font-display);
+            color: var(--dark-blue);
+            font-size: 1.5rem;
+        }
+
+        .attire-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .attire-info h4 {
+            color: var(--dark-grey);
+            margin-bottom: 0.5rem;
+        }
+
+        .attire-info p {
+            color: var(--medium-grey);
+            line-height: 1.6;
+        }
+
+        .color-divider {
+            height: 1px;
+            background: var(--light-grey);
+            margin: 1rem 0;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .color-swatch {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .attire-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .attire-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .attire-image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            color: white;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Gifts Section */
+        .gifts-section {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .gifts-wrapper {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .gifts-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: var(--dark-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+
+        .gifts-wrapper h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 3rem;
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .gift-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .gift-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gift-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .gift-card p {
+            color: var(--medium-grey);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .gift-divider {
+            height: 1px;
+            background: var(--light-grey);
+            margin: 1.5rem 0;
+        }
+
+        .gift-quote {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            color: var(--dark-blue);
+            font-style: italic;
+            margin: 1.5rem 0;
+        }
+
+        .qr-code-wrapper {
+            border: 3px solid var(--medium-blue);
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: inline-block;
+            background: white;
+        }
+
+        .qr-code-wrapper img {
+            width: 200px;
+            height: 200px;
+            display: block;
+        }
+
+        .qr-note {
+            font-size: 0.75rem;
+            color: var(--medium-grey);
+            font-style: italic;
+            margin-top: 1rem;
+        }
+
+        /* RSVP Section */
+        .rsvp-section {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .rsvp-wrapper {
+            max-width: 42rem;
+            width: 100%;
+        }
+
+        .rsvp-wrapper h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .rsvp-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+        }
+
+        .rsvp-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .rsvp-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--dark-blue);
+            margin-bottom: 2rem;
+        }
+
+        .rsvp-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .rsvp-button {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .rsvp-button-yes {
+            background: var(--dark-blue);
+            color: white;
+        }
+
+        .rsvp-button-no {
+            background: transparent;
+            border: 2px solid var(--medium-grey);
+            color: var(--dark-grey);
+        }
+
+        .rsvp-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .rsvp-form {
+            text-align: left;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--dark-grey);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--light-grey);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--dark-blue);
+        }
+
+        .form-help {
+            font-size: 0.875rem;
+            color: var(--medium-grey);
+            margin-top: 0.25rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--light-grey);
+            color: var(--dark-grey);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .message-box {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .message-box p {
+            color: var(--dark-grey);
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        footer p {
+            font-family: var(--font-display);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        footer .footer-details {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        .toast-message {
+            color: var(--dark-grey);
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .countdown-block {
+                padding: 1rem 1.25rem;
+            }
+
+            .flip-digit {
+                width: 50px;
+                height: 75px;
+                font-size: 2.5rem;
+            }
+
+            .count-label {
+                font-size: 1rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                text-align: left !important;
+            }
+
+            .timeline-icon {
+                left: 20px;
+                transform: translateX(0);
+            }
+
+            .location-grid,
+            .attire-grid,
+            .gifts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .attire-grid .attire-card {
+                order: 2;
+            }
+
+            .attire-grid .attire-image {
+                order: 1;
+            }
+
+            .rsvp-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .rsvp-buttons {
+                flex-direction: column;
+            }
+
+            .rsvp-button {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <button onclick="document.getElementById('rsvp-form').scrollIntoView({behavior: 'smooth'});">RSVP</button>
+
+</head>
+<body>
+    <!-- Music Button -->
+    <button class="music-btn" id="musicBtn" aria-label="Toggle music">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path id="soundWaves" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+    </button>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+    <source src="song/Blue%20-%20Yung%20Kai%20(Wedding%20Entrance%20Ver.).mp3.crdownload" type="audio/mpeg">
+  </audio>
+
+    <!-- Hero Section -->
+    <section class="hero">
+    <!-- Sparkle Backdrop -->
+    <div class="sparkle-overlay"></div>
+
+    <div class="hero-content">
+        <h1>Jet & Jev</h1>
+        <p>Jethro & Jeverlyn</p>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="scroll-indicator-box">
+            <div class="scroll-indicator-dot"></div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Countdown Section -->
+    <section class="countdown">
+        <div class="countdown-content">
+            <h2>We're Getting Married!</h2>
+            <p class="countdown-subtitle">Join us as we celebrate our special day</p>
+            
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-block">
+                    <span class="count-label">Days</span>
+                    <div class="digits-container" id="days"></div>
+                </div>
+                <div class="countdown-block">
+                    <span class="count-label">Hours</span>
+                    <div class="digits-container" id="hours"></div>
+                </div>
+                <div class="countdown-block">
+                    <span class="count-label">Minutes</span>
+                    <div class="digits-container" id="minutes"></div>
+                </div>
+                <div class="countdown-block">
+                    <span class="count-label">Seconds</span>
+                    <div class="digits-container" id="seconds"></div>
+                </div>
+            </div>
+            
+            <button class="rsvp-btn" onclick="scrollToRsvp()">RSVP Now</button>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section class="calendar-section">
+        <div class="calendar-wrapper">
+            <h2>Save the Date</h2>
+            
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <h3>June 2026</h3>
+                    <p>Monday, June 29th</p>
+                </div>
+                
+                <div class="calendar-grid" id="calendar"></div>
+                
+                <div class="calendar-note">
+                    <p>Mark your calendars for our special day!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="timeline-wrapper">
+            <h2>Wedding Timeline</h2>
+            <p class="timeline-subtitle">Schedule of events for our special day</p>
+            
+            <div class="timeline">  
+                    <div class="timeline-item">  
+                        <div class="timeline-content">  
+                            <div class="timeline-time">2:30 PM</div>  
+                            <div class="timeline-title">Ceremony</div>  
+                            <div class="timeline-desc">Join us as we exchange vows</div>  
+                        </div>  
+                        <div class="timeline-icon">  
+                            <img src="images/rings.png" alt="Ceremony Icon" />  
+                        </div>  
+                    </div>  
+
+                    <div class="timeline-item">  
+                        <div class="timeline-content">  
+                            <div class="timeline-time">4:00 PM</div>  
+                            <div class="timeline-title">Photo Session</div>  
+                            <div class="timeline-desc">Capture beautiful memories together</div>  
+                        </div>  
+                        <div class="timeline-icon">  
+                            <img src="images/cam.png" alt="Photo Session Icon" />  
+                        </div>  
+                    </div>  
+
+                    <div class="timeline-item">  
+                        <div class="timeline-content">  
+                            <div class="timeline-time">5:30 PM</div>  
+                            <div class="timeline-title">Dinner</div>  
+                            <div class="timeline-desc">Enjoy a delicious feast with us</div>  
+                        </div>  
+                        <div class="timeline-icon">  
+                            <img src="images/spag.png" alt="Dinner Icon" />  
+                        </div>  
+                    </div>  
+
+                    <div class="timeline-item">  
+                        <div class="timeline-content">  
+                            <div class="timeline-time">6:00 PM</div>  
+                            <div class="timeline-title">Program</div>  
+                            <div class="timeline-desc">Entertainment and celebration</div>  
+                        </div>  
+                        <div class="timeline-icon">  
+                            <img src="images/program.png" alt="Program Icon" />  
+                        </div>  
+                    </div>  
+
+                    <div class="timeline-item">  
+                        <div class="timeline-content">  
+                            <div class="timeline-time">7:00 PM</div>  
+                            <div class="timeline-title">End of Celebration</div>  
+                            <div class="timeline-desc">Thank you for celebrating with us</div>  
+                        </div>  
+                        <div class="timeline-icon">  
+                            <img src="images/celeb.png" alt="Celebration Icon" />  
+                        </div>  
+                    </div>  
+                </div>
+
+            </div>
+
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section">
+        <div class="location-wrapper">
+            <h2>How to Get There</h2>
+            
+            <div class="location-grid">
+                <div class="location-image">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f29da8c424?w=800" alt="Maple Grove Manor">
+                    <div class="location-image-overlay">Maple Grove Manor</div>
+                </div>
+                
+                <div class="location-details">
+                    <div class="location-card">
+                        <div class="location-card-header">
+                            <div class="location-icon">📍</div>
+                            <div>
+                                <h3>Venue</h3>
+                            </div>
+                        </div>
+                        <p><strong>Maple Grove Manor</strong></p>
+                        <p>123 Garden Boulevard, Manila</p>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-card-header">
+                            <div class="location-icon">🧭</div>
+                            <div>
+                                <h3>Directions</h3>
+                            </div>
+                        </div>
+                        <p>From EDSA, take the Garden Boulevard exit. Continue straight for 2km. The venue will be on your right, marked by a large white gate with maple tree decorations.</p>
+                        <p style="margin-top: 1rem;">Ample parking is available on-site.</p>
+                        
+                        <button class="map-btn" onclick="openMaps()">
+                            📍 Get Directions on Google Maps
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attire Section -->
+    <section class="attire-section">
+        <div class="attire-wrapper">
+            <h2>Attire Guide</h2>
+            
+            <div class="attire-grid">
+                <div class="attire-card">
+                    <div class="attire-header">
+                        <div class="attire-icon">✨</div>
+                        <h3>Dress Code</h3>
+                    </div>
+                    
+                    <div class="attire-info">
+                        <div>
+                            <h4>Smart Formal</h4>
+                            <p>We encourage our guests to dress in elegant formal attire.</p>
+                        </div>
+                        
+                        <div class="color-divider"></div>
+                        
+                        <div>
+                            <h4>Color Palette</h4>
+                            <p>We encourage blue hues to complement our wedding theme. Think soft blues, dusty blues, powder blue, and grey-blue tones.</p>
+                        </div>
+                        
+                        <div class="color-palette">
+                            <div class="color-swatch" style="background-color: #667686;"></div>
+                            <div class="color-swatch" style="background-color: #97adc2;"></div>
+                            <div class="color-swatch" style="background-color: #b8c9dc;"></div>
+                            <div class="color-swatch" style="background-color: #d1d9e3;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attire-image">
+                    <img src="https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?w=800" alt="Blue hydrangea flowers">
+                    <div class="attire-image-caption">Elegance in blue tones</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gifts Section -->
+    <section class="gifts-section">
+        <div class="gifts-wrapper">
+            <div class="gifts-icon-wrapper">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+            </div>
+            
+            <h2>Gifts & Well Wishes</h2>
+            
+            <div class="gifts-grid">
+                <div class="gift-card">
+                    <div class="gift-card-icon">❤️</div>
+                    
+                    <p style="font-size: 1.125rem; color: var(--dark-grey); margin-bottom: 1.5rem;">
+                        Your presence at our wedding is the greatest gift we could ask for.
+                    </p>
+                    
+                    <div class="gift-divider"></div>
+                    
+                    <p>However, if you wish to honor us with a gift, a monetary contribution towards our future together would be greatly appreciated.</p>
+                    
+                    <div class="gift-quote">
+                        "The best gift is your love and laughter as we start our new chapter together."
+                    </div>
+                    
+                    <p style="font-size: 0.875rem; margin-top: 1.5rem;">
+                        A gift box will be available at the reception for your convenience.
+                    </p>
+                </div>
+                
+                <div class="gift-card">
+                    <h3 style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        Digital Gift
+                    </h3>
+                    
+                    <p>You can also send your gift digitally by scanning this QR code</p>
+                    
+                    <div class="qr-code-wrapper">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://example.com/payment" alt="Payment QR Code">
+                    </div>
+                    
+                    <p class="qr-note">(Replace this QR code with your own payment details)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="rsvp-section" id="rsvp">
+        <div class="rsvp-wrapper">
+            <h2>RSVP</h2>
+            
+            <!-- Initial View -->
+            <div class="rsvp-card" id="rsvpInitial">
+                <div class="rsvp-icon">❤️</div>
+                <h3>Will you be able to attend?</h3>
+                
+                <div class="rsvp-buttons">
+                    <button class="rsvp-button rsvp-button-yes" onclick="showRsvpForm()">
+                        Yes, I'll be there!
+                    </button>
+                    <button class="rsvp-button rsvp-button-no" onclick="showDecline()">
+                        Sorry, I can't make it
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Decline View -->
+            <div class="rsvp-card hidden" id="rsvpDecline">
+                <button class="back-btn" onclick="resetRsvp()" style="position: absolute; top: 1rem; right: 1rem;">✕</button>
+                
+                <div class="rsvp-icon">💔</div>
+                <h3>We'll miss you!</h3>
+                
+                <p style="color: var(--medium-grey); margin-bottom: 1.5rem;">
+                    We're sorry you won't be able to join us on our special day. We understand that life happens, and we appreciate you letting us know.
+                </p>
+                
+                <div class="message-box">
+                    <p>You'll be in our hearts as we celebrate. We hope to celebrate with you another time!</p>
+                </div>
+                
+                <button class="back-btn" onclick="resetRsvp()">Go Back</button>
+            </div>
+            
+            <!-- Form View -->
+            <div class="rsvp-card hidden" id="rsvpForm">
+                <button class="back-btn" onclick="resetRsvp()" style="position: absolute; top: 1rem; right: 1rem;">✕</button>
+                
+                <div class="rsvp-icon">🎉</div>
+                <h3>Yay! We can't wait to see you!</h3>
+                <p style="color: var(--medium-grey); margin-bottom: 2rem;">Please provide your details below</p>
+                
+                <form class="rsvp-form" onsubmit="submitRsvp(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="your.email@example.com" required>
+                        <p class="form-help">A confirmation will be sent to this email</p>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit RSVP</button>
+                </form>
+            </div>
+            
+            <!-- Success View -->
+            <div class="rsvp-card hidden" id="rsvpSuccess">
+                <div class="rsvp-icon">🎊</div>
+                <h3>Thank You!</h3>
+                
+                <p style="color: var(--medium-grey); margin-bottom: 1.5rem;">
+                    Your RSVP has been received. We'll send a confirmation email to you shortly.
+                </p>
+                
+                <div class="message-box">
+                    <p>We're so excited to celebrate with you on June 29, 2026!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with love — Jev & Jet</p>
+        <p class="footer-details">June 29, 2026 • Maple Grove Manor, Manila</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✓</div>
+        <div class="toast-message" id="toastMessage"></div>
+    </div>
+
+    <script>
+        // Music Control
+        const musicBtn = document.getElementById('musicBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const soundWaves = document.getElementById('soundWaves');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                soundWaves.style.display = 'none';
+                isPlaying = false;
+            } else {
+                bgMusic.play();
+                soundWaves.style.display = 'block';
+                isPlaying = true;
+            }
+        });
+
+        // Try autoplay (may be blocked by browser)
+        setTimeout(() => {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                soundWaves.style.display = 'block';
+            }).catch(() => {
+                isPlaying = false;
+                soundWaves.style.display = 'none';
+            });
+        }, 1000);
+
+        // Countdown Timer
+        const targetDate = new Date('2026-06-29T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((difference / 1000 / 60) % 60);
+                const seconds = Math.floor((difference / 1000) % 60);
+
+                renderDigits('days', days, 3);
+                renderDigits('hours', hours, 2);
+                renderDigits('minutes', minutes, 2);
+                renderDigits('seconds', seconds, 2);
+            }
+        }
+
+        function renderDigits(elementId, value, length) {
+            const container = document.getElementById(elementId);
+            const digits = String(value).padStart(length, '0').split('');
+            container.innerHTML = digits.map(d => `<div class="flip-digit">${d}</div>`).join('');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Calendar Generation
+        function generateCalendar() {
+            const calendar = document.getElementById('calendar');
+            const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const daysInMonth = 30;
+            const firstDayOfMonth = 1; // Monday
+            const weddingDay = 29;
+
+            // Add day headers
+            daysOfWeek.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-day-header';
+                header.textContent = day;
+                calendar.appendChild(header);
+            });
+
+            // Add empty cells
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                calendar.appendChild(emptyDay);
+            }
+
+            // Add days
+            for (let i = 1; i <= daysInMonth; i++) {
+                const day = document.createElement('div');
+                day.className = i === weddingDay ? 'calendar-day wedding' : 'calendar-day normal';
+                day.textContent = i;
+                calendar.appendChild(day);
+            }
+        }
+
+        generateCalendar();
+
+        // RSVP Functions
+        function scrollToRsvp() {
+            document.getElementById('rsvp').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showRsvpForm() {
+            document.getElementById('rsvpInitial').classList.add('hidden');
+            document.getElementById('rsvpForm').classList.remove('hidden');
+        }
+
+        function showDecline() {
+            document.getElementById('rsvpInitial').classList.add('hidden');
+            document.getElementById('rsvpDecline').classList.remove('hidden');
+        }
+
+        function resetRsvp() {
+            document.getElementById('rsvpInitial').classList.remove('hidden');
+            document.getElementById('rsvpForm').classList.add('hidden');
+            document.getElementById('rsvpDecline').classList.add('hidden');
+            document.getElementById('rsvpSuccess').classList.add('hidden');
+        }
+
+        function submitRsvp(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+
+            if (name && email) {
+                showToast('Thank you! Your RSVP has been received. A confirmation email will be sent to you shortly.');
+                
+                document.getElementById('rsvpForm').classList.add('hidden');
+                document.getElementById('rsvpSuccess').classList.remove('hidden');
+
+                // Reset form
+                setTimeout(() => {
+                    document.getElementById('fullName').value = '';
+                    document.getElementById('email').value = '';
+                    resetRsvp();
+                }, 5000);
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Open Google Maps
+        function openMaps() {
+            const address = encodeURIComponent('Maple Grove Manor, 123 Garden Boulevard, Manila');
+            window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
+        }
+    </script>
+</body>
+</html>
